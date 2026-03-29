@@ -1,0 +1,89 @@
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; min-height: 100vh; }
+
+        header { background: #1a73e8; color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        header h1 { font-size: 1.1rem; font-weight: 600; }
+        #headerUser { font-size: 0.85rem; opacity: 0.9; }
+
+        nav { background: white; border-bottom: 1px solid #e0e0e0; padding: 0 24px; display: none; overflow-x: auto; }
+        nav a { display: inline-block; padding: 12px 16px; text-decoration: none; color: #555; font-size: 0.9rem; border-bottom: 3px solid transparent; white-space: nowrap; }
+        nav a:hover, nav a.active { color: #1a73e8; border-bottom-color: #1a73e8; }
+
+        main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+        .card { background: white; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+        #loginPage { max-width: 420px; margin: 60px auto; }
+        #loginPage h2 { margin-bottom: 8px; }
+        #loginPage p { color: #666; margin-bottom: 20px; font-size: 0.9rem; }
+        #loginPage select { width: 100%; padding: 10px 12px; margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+
+        .btn { padding: 9px 18px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.875rem; font-weight: 500; }
+        .btn-primary   { background: #1a73e8; color: white; } .btn-primary:hover   { background: #1558b0; }
+        .btn-danger    { background: #d93025; color: white; } .btn-danger:hover    { background: #a50e0e; }
+        .btn-secondary { background: #f1f3f4; color: #333;  } .btn-secondary:hover { background: #e0e0e0; }
+
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: flex-end; }
+        .filter-group { display: flex; flex-direction: column; flex: 1; min-width: 130px; }
+        .filter-group label { font-size: 0.78rem; font-weight: 600; color: #555; margin-bottom: 3px; }
+        .filters input, .filters select { padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.875rem; width: 100%; }
+        .filters input:focus, .filters select:focus { outline: none; border-color: #1a73e8; }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; }
+        th, td { border: 1px solid #e8e8e8; padding: 10px 12px; text-align: left; font-size: 0.875rem; }
+        th { background: #f8f9fa; font-weight: 600; color: #555; }
+        tbody tr:hover td { background: #fafafa; }
+        td a { color: #1a73e8; text-decoration: none; } td a:hover { text-decoration: underline; }
+
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+        .badge-new       { background: #e8f5e9; color: #2e7d32; }
+        .badge-interview { background: #e3f2fd; color: #1565c0; }
+        .badge-offer     { background: #fff3e0; color: #e65100; }
+        .badge-hired     { background: #f3e5f5; color: #6a1b9a; }
+        .badge-rejected  { background: #ffebee; color: #c62828; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.82rem; font-weight: 600; color: #555; }
+        .form-group input { padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; }
+        .form-group input:focus { outline: none; border-color: #1a73e8; }
+        .form-group .field-error { font-size: 0.78rem; color: #d93025; display: none; }
+        .form-group.has-error input { border-color: #d93025; }
+        .form-group.has-error .field-error { display: block; }
+        .form-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-bottom: 20px; }
+        @media (max-width: 560px) { .detail-grid { grid-template-columns: 1fr; } }
+        .detail-item label { font-size: 0.78rem; color: #888; display: block; margin-bottom: 2px; }
+        .detail-item span  { font-size: 0.95rem; }
+
+        .status-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 14px; background: #f8f9fa; border-radius: 6px; margin-bottom: 22px; }
+        .status-controls strong { font-size: 0.85rem; color: #555; }
+
+        .comment { border: 1px solid #e8e8e8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+        .comment-meta { font-size: 0.78rem; color: #888; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+        .comment-meta strong { color: #333; }
+        #addCommentArea { margin-top: 16px; }
+        #addCommentArea label { font-size: 0.82rem; font-weight: 600; color: #555; display: block; margin-bottom: 6px; }
+        #commentText { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; resize: vertical; min-height: 80px; font-family: inherit; }
+        #commentText:focus { outline: none; border-color: #1a73e8; }
+
+        .state-box { text-align: center; padding: 40px 20px; color: #888; }
+        .state-box .icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+        .state-box p { font-size: 0.9rem; }
+        .state-error p { color: #d93025; }
+
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+        .page-header h2 { font-size: 1.2rem; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1a73e8; text-decoration: none; font-size: 0.875rem; }
+        .back-link:hover { text-decoration: underline; }
+        .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #e8e8e8; }
+        .hidden { display: none !important; }
+
+        @media (max-width: 600px) {
+            header { padding: 12px 16px; }
+            main { margin: 12px auto; padding: 0 10px; }
+            .card { padding: 16px; }
+        }

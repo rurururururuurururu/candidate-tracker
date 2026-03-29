@@ -1,0 +1,21 @@
+# Временные файлы системы и IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+
+# Папки зависимостей и временные данные Yii2
+/vendor/
+/runtime/*
+!/runtime/.gitignore
+
+# Конфиденциальные данные и локальные настройки
+/.env
+/web/assets/*
+!/web/assets/.gitignore
+
+# Файлы конфигурации, которые могут содержать пароли БД
+/config/db-local.php
+/config/web-local.php
+/config/params-local.php

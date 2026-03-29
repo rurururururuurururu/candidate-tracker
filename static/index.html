@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет кандидатов и собеседований</title>
+    <meta name="description" content="Веб-приложение для учета кандидатов, этапов собеседований и комментариев по кандидатам.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header>
+    <h1>Система учёта кандидатов</h1>
+    <span id="headerUser"></span>
+</header>
+
+<nav id="mainNav" aria-label="Основная навигация">
+    <a href="#" id="navCandidates" onclick="showPage('candidates'); return false;">Кандидаты</a>
+</nav>
+
+<main>
+
+    <section id="loginPage" class="card">
+        <h2>Вход в систему</h2>
+        <p>Выберите пользователя для продолжения</p>
+        <label for="userSelect">Пользователь</label>
+        <select id="userSelect"><option value="">Загрузка...</option></select>
+        <button class="btn btn-primary" onclick="handleLogin()" style="width:100%">Войти</button>
+        <div id="loginError" class="hidden" style="margin-top:10px;color:#d93025;font-size:0.875rem;"></div>
+    </section>
+
+    <section id="candidatesPage" class="hidden">
+        <div class="card">
+            <div class="page-header">
+                <h2>Кандидаты</h2>
+                <button id="btnAddCandidate" class="btn btn-primary hidden" onclick="showAddForm()">+ Добавить</button>
+            </div>
+            <div class="filters" role="search">
+                <div class="filter-group">
+                    <label for="filterStatus">Статус</label>
+                    <select id="filterStatus" onchange="loadCandidates()">
+                        <option value="">Все статусы</option>
+                        <option value="new">Новый</option>
+                        <option value="interview">Интервью</option>
+                        <option value="offer">Оффер</option>
+                        <option value="hired">Нанят</option>
+                        <option value="rejected">Отказ</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterSearch">Поиск по имени / email</label>
+                    <input type="search" id="filterSearch" placeholder="Иванов, ivan@..." oninput="debouncedLoad()">
+                </div>
+                <div class="filter-group">
+                    <label for="filterPosition">Должность</label>
+                    <input type="text" id="filterPosition" placeholder="Frontend..." oninput="debouncedLoad()">
+                </div>
+            </div>
+
+            <div id="stateLoading" class="state-box hidden"><span class="icon">⏳</span><p>Загрузка...</p></div>
+            <div id="stateEmpty"   class="state-box hidden"><span class="icon">📭</span><p>Кандидаты не найдены</p></div>
+            <div id="stateError"   class="state-box state-error hidden"><span class="icon">⚠️</span><p id="stateErrorText">Ошибка загрузки</p></div>
+
+            <div class="table-wrap">
+                <table id="candidatesTable" class="hidden">
+                    <thead><tr>
+                        <th scope="col">ФИО</th>
+                        <th scope="col">Должность</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Статус</th>
+                        <th scope="col">Действия</th>
+                    </tr></thead>
+                    <tbody id="candidatesTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="addCandidatePage" class="hidden">
+        <div class="card">
+            <a href="#" class="back-link" onclick="showPage('candidates'); return false;">← Назад к списку</a>
+            <h2 id="formTitle">Добавить кандидата</h2>
+            <form id="candidateForm" onsubmit="submitCandidateForm(event)" novalidate style="margin-top:18px;">
+                <input type="hidden" id="editCandidateId">
+                <div class="form-grid">
+                    <div class="form-group" id="groupName">
+                        <label for="fieldName">ФИО *</label>
+                        <input type="text" id="fieldName" placeholder="Иванов Иван Иванович">
+                        <span class="field-error">Обязательное поле</span>
+                    </div>
+                    <div class="form-group" id="groupPos">
+                        <label for="fieldPos">Должность *</label>
+                        <input type="text" id="fieldPos" placeholder="Frontend-разработчик">
+                        <span class="field-error">Обязательное поле</span>
+                    </div>
+                    <div class="form-group" id="groupEmail">
+                        <label for="fieldEmail">Email *</label>
+                        <input type="email" id="fieldEmail" placeholder="ivan@example.com">
+                        <span class="field-error" id="emailError">Введите корректный email</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="fieldPhone">Телефон</label>
+                        <input type="tel" id="fieldPhone" placeholder="+7 999 123-45-67">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" onclick="showPage('candidates')">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="candidateDetailPage" class="hidden">
+        <div class="card">
+            <a href="#" class="back-link" onclick="showPage('candidates'); return false;">← Назад к списку</a>
+            <div class="page-header">
+                <h2 id="detailName"></h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button id="btnEditCandidate"   class="btn btn-secondary hidden" onclick="startEdit()">Редактировать</button>
+                    <button id="btnDeleteCandidate" class="btn btn-danger    hidden" onclick="deleteCandidate()">Удалить</button>
+                </div>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item"><label>Должность</label><span id="detailPosition"></span></div>
+                <div class="detail-item"><label>Email</label><span id="detailEmail"></span></div>
+                <div class="detail-item"><label>Телефон</label><span id="detailPhone"></span></div>
+                <div class="detail-item"><label>Статус</label><span id="detailStatus"></span></div>
+            </div>
+            <div id="statusControls" class="status-controls"></div>
+
+            <h3 class="section-title">Комментарии</h3>
+            <div id="commentsLoading" class="state-box hidden"><span class="icon">⏳</span><p>Загрузка...</p></div>
+            <div id="commentsEmpty"   class="state-box hidden"><span class="icon">💬</span><p>Комментариев пока нет</p></div>
+            <div id="commentsError"   class="state-box state-error hidden"><span class="icon">⚠️</span><p>Ошибка загрузки комментариев</p></div>
+            <div id="commentsList"></div>
+
+            <div id="addCommentArea">
+                <label for="commentText">Новый комментарий</label>
+                <textarea id="commentText" placeholder="Введите комментарий..."></textarea>
+                <button class="btn btn-primary" onclick="submitComment()" style="margin-top:8px;">Отправить</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer style="text-align:center;padding:20px;color:#aaa;font-size:0.8rem;">Candidate Tracker</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
